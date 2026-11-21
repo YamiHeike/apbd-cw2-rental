@@ -1,4 +1,4 @@
-﻿using Rental.Models;
+﻿using Rental.Models.Equipment;
 
 // Laptop - test
 Laptop laptop = new("MacBook PRO", 32, "M5", Rental.Enums.OS.MacOS);

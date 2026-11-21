@@ -1,4 +1,4 @@
-namespace Rental.Models
+namespace Rental.Models.Equipment
 {
     public class Projector(string name, string resolution, float brightness, List<string> inputs) : Equipment(name)
     {

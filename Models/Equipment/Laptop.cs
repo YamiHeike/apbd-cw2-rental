@@ -1,6 +1,6 @@
 using Rental.Enums;
 
-namespace Rental.Models
+namespace Rental.Models.Equipment
 {
     public class Laptop(string name, int ramGb, string processor, OS system) : Equipment(name)
     {
