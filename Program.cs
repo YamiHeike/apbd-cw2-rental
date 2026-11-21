@@ -1,4 +1,5 @@
 ﻿using Rental.Models.Equipment;
+using Rental.Models.Users;
 
 // Laptop - test
 Laptop laptop = new("MacBook PRO", 32, "M5", Rental.Enums.OS.MacOS);
@@ -29,4 +30,16 @@ Camera camera = new("Nikon Z6", 24.5f, true, "CMOS");
 Console.WriteLine($"Nazwa: {camera.Name}");
 Console.WriteLine($"Rozdzielczość: {camera.SensorResolutionMp} MP");
 Console.WriteLine($"Czy ma wymienną optykę? {(camera.HasInterchangeableLens ? "TAK" : "NIE")}");
-Console.WriteLine($"Matryca: {camera.SensorType}");
+Console.WriteLine($"Matryca: {camera.SensorType}\n");
+
+// Użytkownik - test
+User student = new("Jan", "Nowak", "jnowak", Rental.Enums.UserRole.Student);
+User employee = new("Piotr", "Kowal", "pkowal", Rental.Enums.UserRole.Employee);
+
+Console.WriteLine($"Imię i nazwisko studenta: {student.FirstName} {student.LastName}");
+Console.WriteLine($"Login studenta: {student.Login}");
+Console.WriteLine($"Limit wypożyczeń studenata: {student.RentalLimit}\n");
+
+Console.WriteLine($"Imię i nazwisko pracownika: {employee.FirstName} {employee.LastName}");
+Console.WriteLine($"Login pracownika: {employee.Login}");
+Console.WriteLine($"Limit wypożyczeń pracownika: {employee.RentalLimit}");
