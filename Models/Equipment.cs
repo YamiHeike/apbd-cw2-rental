@@ -6,7 +6,7 @@ namespace Rental.Models
     
     public abstract class Equipment(string name)
     {
-        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid Id { get; } = Guid.NewGuid();
         public string Name { get; private set; } = name;
 
         public EquipmentStatus Status { get; private set; } = EquipmentStatus.Available;
@@ -18,6 +18,11 @@ namespace Rental.Models
 
         public void MarkUnavailable()
         {
+            if(Status == EquipmentStatus.Rented)
+            {
+                throw new InvalidOperationException("Cannot make rented object unavailable");
+            }
+
             Status = EquipmentStatus.Unavailable;
         }
 

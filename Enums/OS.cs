@@ -4,6 +4,6 @@ namespace Rental.Enums
     {
         Windows,
         Linux,
-        Mac
+        MacOS
     }
 }

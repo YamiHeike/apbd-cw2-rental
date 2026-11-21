@@ -5,7 +5,17 @@ namespace Rental.Models
     public class Laptop(string name, int ramGb, string processor, OS system) : Equipment(name)
     {
         public int RamGb { get; private set; } = ramGb;
-        public string Processor { get; private set; } = processor;
-        public OS System { get; private set; } = system;
+        public string Processor { get; } = processor;
+        public OS System { get; } = system;
+
+        public void UpgradeRam(int newRamGb)
+        {
+            if(newRamGb <= RamGb)
+            {
+                throw new InvalidOperationException("New RAM capacity must be greater than current RAM capacity");
+            }
+
+            RamGb = newRamGb;
+        }
     }
 }
