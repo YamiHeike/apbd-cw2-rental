@@ -1,5 +1,5 @@
 
-namespace Rental.Models
+namespace Rental.Models.Equipment
 {
 
     using Rental.Enums;

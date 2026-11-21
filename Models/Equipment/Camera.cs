@@ -1,4 +1,4 @@
-namespace Rental.Models
+namespace Rental.Models.Equipment
 {
     public class Camera(string name, float resolution, bool hasInterchangeableLens, string sensorType) : Equipment(name)
     {
