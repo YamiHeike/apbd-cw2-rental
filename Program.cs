@@ -1,5 +1,6 @@
 ﻿using Rental.Models.Equipment;
 using Rental.Models.Users;
+using Rental.Models.Rentals;
 
 // Laptop - test
 Laptop laptop = new("MacBook PRO", 32, "M5", Rental.Enums.OS.MacOS);
@@ -43,3 +44,16 @@ Console.WriteLine($"Limit wypożyczeń studenata: {student.RentalLimit}\n");
 Console.WriteLine($"Imię i nazwisko pracownika: {employee.FirstName} {employee.LastName}");
 Console.WriteLine($"Login pracownika: {employee.Login}");
 Console.WriteLine($"Limit wypożyczeń pracownika: {employee.RentalLimit}");
+
+// Wypożyczenie - test
+EquipmentRental rental = new(student.Id, camera.Id, new DateTime(2026, 9, 1), DateTime.Today);
+Console.WriteLine($"ID użyykownika: {rental.UserId}, Czy to student? {(rental.UserId == student.Id ? "TAK" : "NIE")}");
+Console.WriteLine($"ID sprzętu: {rental.EquipmentId}, Czy to aparat? {(rental.EquipmentId == camera.Id ? "TAK" : "NIE")}");
+Console.WriteLine($"Czy wypożyczenie jest aktywne? {rental.IsActive}");
+Console.WriteLine($"Czy wypożyczenie jest zaległe? {rental.IsOverdue}");
+Console.WriteLine($"Zwrócono po terminie? {rental.WasReturnedOverdue}");
+
+rental.Return();
+Console.WriteLine($"Czy wypożyczenie jest aktywne? {rental.IsActive}");
+Console.WriteLine($"Czy wypożyczenie jest zaległe? {rental.IsOverdue}");
+Console.WriteLine($"Zwrócono po terminie? {rental.WasReturnedOverdue}");
