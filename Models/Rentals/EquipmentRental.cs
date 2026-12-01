@@ -16,7 +16,7 @@ namespace Rental.Models.Rentals
         {
             if(!IsActive)
             {
-                throw new InvalidOperationException("Rental has already been renturned");
+                throw new InvalidOperationException("Rental has already been returned.");
             }
             ReturnDate = DateTime.Now;
         }
