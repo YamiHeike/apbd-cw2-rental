@@ -7,6 +7,6 @@ namespace Rental.Repositories.Interfaces
         User? GetById(Guid userId);
         IEnumerable<User> GetAll();
         void Add(User user);
-        void Update(User user);
+        bool ExistsByLogin(string login);
     }
 }

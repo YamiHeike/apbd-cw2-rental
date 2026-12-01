@@ -12,6 +12,11 @@ namespace Rental.Repositories.InMemory
             Users.Add(user.Id, user);
         }
 
+        public bool ExistsByLogin(string login)
+        {
+            return Users.Values.Any(u => u.Login.Equals(login, StringComparison.OrdinalIgnoreCase));
+        }
+
         public IEnumerable<User> GetAll()
         {
             return Users.Values;
