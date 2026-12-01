@@ -1,0 +1,34 @@
+using Rental.Models.Rentals;
+using Rental.Repositories.Interfaces;
+
+namespace Rental.Repositories.InMemory
+{
+    public class RentalRepository(Dictionary<Guid, EquipmentRental> rentals) : IRentalRepository
+    {
+        private readonly Dictionary<Guid, EquipmentRental> Rentals = new(rentals);
+
+        public void Add(EquipmentRental rental)
+        {
+            Rentals.Add(rental.Id, rental);
+        }
+
+        public IEnumerable<EquipmentRental> GetAll()
+        {
+            return Rentals.Values;
+        }
+
+        public EquipmentRental? GetById(Guid rentalId)
+        {
+            return Rentals.TryGetValue(rentalId, out var rental) ? rental : null;
+        }
+
+        public void Update(EquipmentRental rental)
+        {
+            if(!Rentals.ContainsKey(rental.Id))
+            {
+                throw new KeyNotFoundException($"Rental with ID {rental.Id} not found.");
+            }
+            Rentals[rental.Id] = rental;
+        }
+    }
+}
