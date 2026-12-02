@@ -13,6 +13,7 @@ namespace Rental.Models.Equipment
 
         public void MarkAvailable()
         {
+            
             Status = EquipmentStatus.Available;
         }
 
@@ -28,6 +29,10 @@ namespace Rental.Models.Equipment
 
         public void Rent()
         {
+            if(Status != EquipmentStatus.Available)
+            {
+                throw new InvalidOperationException("Cannot rent object that is not available");
+            }
             Status = EquipmentStatus.Rented;
         }
     }
