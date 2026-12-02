@@ -8,5 +8,6 @@ namespace Rental.Repositories.Interfaces
         IEnumerable<EquipmentRental> GetAll();
         void Add(EquipmentRental rental);
         void Update(EquipmentRental rental);
+        long CountActiveRentalsByUserId(Guid userId);
     }
 }

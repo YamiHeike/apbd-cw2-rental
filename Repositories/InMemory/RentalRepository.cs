@@ -30,5 +30,10 @@ namespace Rental.Repositories.InMemory
             }
             Rentals[rental.Id] = rental;
         }
+
+        public long CountActiveRentalsByUserId(Guid userId)
+        {
+            return Rentals.Values.Count(r => r.UserId == userId && r.ReturnDate == null);
+        }
     }
 }
