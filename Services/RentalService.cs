@@ -30,6 +30,16 @@ namespace Rental.Services
             TryReturn(rental);
         }
 
+        public List<EquipmentRental> GetActiveRentalsFor(Guid userId)
+        {
+            return [.. _rentalRepository.GetActiveRentalsByUserId(userId)];
+        }
+
+        public List<EquipmentRental> GetOverdueRentals()
+        {
+            return [.. _rentalRepository.GetOverdue()];
+        }
+
         public decimal CalculatePenalty(Guid rentalId)
         {
             var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
