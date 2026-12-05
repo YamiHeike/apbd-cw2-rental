@@ -22,6 +22,18 @@ namespace Rental.Repositories.InMemory
             return Rentals.TryGetValue(rentalId, out var rental) ? rental : null;
         }
 
+        public IEnumerable<EquipmentRental> GetActiveRentalsByUserId(Guid userId)
+        {
+            return Rentals.Values
+                .Where(r => r.UserId == userId && r.IsActive);
+        }
+
+        public IEnumerable<EquipmentRental> GetOverdue()
+        {
+            return Rentals.Values
+                .Where(r => r.IsOverdue);
+        }
+
         public void Update(EquipmentRental rental)
         {
             if(!Rentals.ContainsKey(rental.Id))
@@ -29,6 +41,11 @@ namespace Rental.Repositories.InMemory
                 throw new KeyNotFoundException($"Rental with ID {rental.Id} not found.");
             }
             Rentals[rental.Id] = rental;
+        }
+
+        public long CountActiveRentalsByUserId(Guid userId)
+        {
+            return Rentals.Values.Count(r => r.UserId == userId && r.ReturnDate == null);
         }
     }
 }

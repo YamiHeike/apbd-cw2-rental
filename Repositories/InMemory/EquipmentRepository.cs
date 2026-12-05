@@ -16,6 +16,12 @@ namespace Rental.Repositories.InMemory
             return Equipments.Values;
         }
 
+        public IEnumerable<Equipment> GetAvailable()
+        {
+            return Equipments.Values
+                .Where(e => e.Status == Enums.EquipmentStatus.Available);
+        }
+
         public Equipment? GetById(Guid equipmentId)
         {
             return Equipments.TryGetValue(equipmentId, out var equipment) ? equipment : null;
@@ -28,6 +34,11 @@ namespace Rental.Repositories.InMemory
                 throw new KeyNotFoundException($"Equipment with ID {equipment.Id} not found.");
             }
             Equipments[equipment.Id] = equipment;
+        }
+
+        public bool Exists(Guid equipmentId)
+        {
+            return Equipments.ContainsKey(equipmentId);
         }
     }
 }
