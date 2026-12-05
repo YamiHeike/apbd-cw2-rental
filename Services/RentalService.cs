@@ -49,10 +49,6 @@ namespace Rental.Services
         private void TryRent(Guid equipmentId, DateTime dueDate)
         {
             var equipment = _equipmentService.GetById(equipmentId) ?? throw new InvalidOperationException($"Equipment with ID '{equipmentId}' does not exist.");
-            if(equipment.Status != EquipmentStatus.Available)
-            {
-                throw new InvalidOperationException($"Equipment with ID '{equipmentId}' is not available for rent.");
-            }
             var now = DateTime.Now;
             if(dueDate < now)
             {
