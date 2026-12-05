@@ -13,6 +13,13 @@ namespace Rental.Services
             return _equipmentRepository.GetById(id);
         }
 
+        public void MarkUnavailable(Guid equipmentId)
+        {
+            var equipment = _equipmentRepository.GetById(equipmentId) ?? throw new InvalidOperationException($"Equipment with ID {equipmentId} does not exist.");
+            equipment.MarkUnavailable();
+            _equipmentRepository.Update(equipment);
+        }
+
         public void AddEquipment(Equipment equipment)
         {
             ValidateNewEquipment(equipment);
