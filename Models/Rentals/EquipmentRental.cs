@@ -14,11 +14,16 @@ namespace Rental.Models.Rentals
 
         public void Return()
         {
+            Return(DateTime.UtcNow);
+        }
+
+        public void Return(DateTime returnDate)
+        {
             if(!IsActive)
             {
                 throw new InvalidOperationException("Rental has already been returned.");
             }
-            ReturnDate = DateTime.Now;
+            ReturnDate = returnDate;
         }
     }
 }

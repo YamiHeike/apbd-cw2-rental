@@ -17,15 +17,23 @@ namespace Rental.Services
 
         public void RentEquipment(Guid equipmentId, Guid userId, DateTime dueDate)
         {
-            if(!CanRent(userId))
-            {
-                throw new InvalidOperationException($"User with ID '{userId}' has reached the rental limit.");
-            }
-
+            VerifyCanRent(userId);
             TryRent(equipmentId, dueDate);
 
             var rental = new EquipmentRental(userId, equipmentId, DateTime.UtcNow, dueDate);
             _rentalRepository.Add(rental);
+        }
+
+        public void ReturnEquipment(Guid rentalId)
+        {
+            var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
+            TryReturn(rental);
+        }
+
+        public decimal CalculatePenalty(Guid rentalId)
+        {
+            var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
+            return _penaltyCalculator.CalculateFor(rental);
         }
 
         private void TryRent(Guid equipmentId, DateTime dueDate)
@@ -45,12 +53,26 @@ namespace Rental.Services
             _equipmentService.Update(equipment);
         }
 
-        private bool CanRent(Guid userId)
+        private void TryReturn(EquipmentRental rental)
+        {
+            var equipment = _equipmentService.GetById(rental.EquipmentId) ?? throw new InvalidOperationException($"Equipment with ID '{rental.EquipmentId}' does not exist.");
+
+            rental.Return();
+            equipment.MarkAvailable();
+
+            _equipmentService.Update(equipment);
+            _rentalRepository.Update(rental);
+        }
+
+        private void VerifyCanRent(Guid userId)
         {
             var user = _userService.GetById(userId) ?? throw new InvalidOperationException($"User with ID '{userId}' does not exist.");
             var userRentals = _rentalRepository.CountActiveRentalsByUserId(userId);
             
-            return userRentals < user.RentalLimit;
+            if(userRentals >= user.RentalLimit)
+            {
+                throw new InvalidOperationException($"User with ID '{userId}' has reached their rental limit of {user.RentalLimit}.");
+            }
         }
     }
 }
