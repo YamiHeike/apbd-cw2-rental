@@ -72,7 +72,7 @@ Console.WriteLine("\n=== POPRAWNE WYPOŻYCZENIE ===");
 rentalService.RentEquipment(
     dell.Id,
     anna.Id,
-    DateTime.Now.AddDays(7)
+    DateTime.UtcNow.AddDays(7)
 );
 
 Console.WriteLine("Anna wypożyczyła laptop Dell.");
@@ -86,7 +86,7 @@ try
     rentalService.RentEquipment(
         epson.Id,
         piotr.Id,
-        DateTime.Now.AddDays(7)
+        DateTime.UtcNow.AddDays(7)
     );
 }
 catch (InvalidOperationException ex)
@@ -99,7 +99,7 @@ catch (InvalidOperationException ex)
 rentalService.RentEquipment(
     macbook.Id,
     anna.Id,
-    DateTime.Now.AddDays(7)
+    DateTime.UtcNow.AddDays(7)
 );
 
 try
@@ -107,7 +107,7 @@ try
     rentalService.RentEquipment(
         nikon.Id,
         anna.Id,
-        DateTime.Now.AddDays(7)
+        DateTime.UtcNow.AddDays(7)
     );
 }
 catch (InvalidOperationException ex)
@@ -137,13 +137,13 @@ Console.WriteLine("\n=== ZWROT OPÓŹNIONY ===");
 rentalService.RentEquipment(
     nikon.Id,
     maria.Id,
-    DateTime.Now.AddDays(3)
+    DateTime.UtcNow.AddDays(3)
 );
 
 var mariaRentals = rentalService.GetActiveRentalsFor(maria.Id);
 var nikonRental = mariaRentals.First(r => r.EquipmentId == nikon.Id);
 
-nikonRental.Return(DateTime.Now.AddDays(7));
+rentalService.ReturnEquipment(nikonRental.Id, DateTime.UtcNow.AddDays(7));
 
 var penalty = rentalService.CalculatePenalty(nikonRental.Id);
 
