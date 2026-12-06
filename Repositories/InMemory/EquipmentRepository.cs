@@ -1,3 +1,4 @@
+using Rental.Enums;
 using Rental.Models.Equipment;
 using Rental.Repositories.Interfaces;
 
@@ -20,6 +21,11 @@ namespace Rental.Repositories.InMemory
         {
             return Equipments.Values
                 .Where(e => e.Status == Enums.EquipmentStatus.Available);
+        }
+
+        public long CountByStatus(EquipmentStatus status)
+        {
+            return Equipments.Values.Count(e => e.Status == status);
         }
 
         public Equipment? GetById(Guid equipmentId)

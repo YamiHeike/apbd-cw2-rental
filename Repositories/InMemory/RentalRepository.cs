@@ -47,5 +47,25 @@ namespace Rental.Repositories.InMemory
         {
             return Rentals.Values.Count(r => r.UserId == userId && r.ReturnDate == null);
         }
+
+        public long TotalCount()
+        {
+            return Rentals.Count;
+        }
+
+        public long CountActive()
+        {
+            return Rentals.Values.Count(r => r.IsActive);
+        }
+
+        public IEnumerable<EquipmentRental> GetActiveRentals()
+        {
+            return Rentals.Values.Where(r => r.IsActive);
+        }
+
+        public IEnumerable<EquipmentRental> GetReturnedOverdue()
+        {
+            return Rentals.Values.Where(r => r.WasReturnedOverdue);
+        }
     }
 }

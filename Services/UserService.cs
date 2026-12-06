@@ -1,3 +1,4 @@
+using Rental.Enums;
 using Rental.Models.Users;
 using Rental.Repositories.Interfaces;
 
@@ -21,6 +22,11 @@ namespace Rental.Services
         public IEnumerable<User> GetAllUsers()
         {
             return _userRepository.GetAll();
+        }
+
+        public long CountByRole(UserRole role)
+        {
+            return _userRepository.CountByRole(role);
         }
 
         private void ValidateNewUser(User user)

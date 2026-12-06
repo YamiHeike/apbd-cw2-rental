@@ -1,3 +1,4 @@
+using Rental.Enums;
 using Rental.Models.Users;
 using Rental.Repositories.Interfaces;
 
@@ -25,6 +26,11 @@ namespace Rental.Repositories.InMemory
         public User? GetById(Guid userId)
         {
             return Users.TryGetValue(userId, out var user) ? user : null;
+        }
+
+        public long CountByRole(UserRole role)
+        {
+            return Users.Values.Count(u => u.Role == role);
         }
 
         public void Update(User user)
