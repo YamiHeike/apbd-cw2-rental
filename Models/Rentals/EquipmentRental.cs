@@ -9,7 +9,7 @@ namespace Rental.Models.Rentals
         public DateTime DueDate { get; } = dueDate;
         public DateTime? ReturnDate { get; private set; } = null;
         public bool IsActive => ReturnDate == null;
-        public bool IsOverdue => ReturnDate == null && DueDate < DateTime.Now;
+        public bool IsOverdue => ReturnDate == null && DueDate < DateTime.UtcNow;
         public bool WasReturnedOverdue => ReturnDate != null && ReturnDate > DueDate;
 
         public void Return()

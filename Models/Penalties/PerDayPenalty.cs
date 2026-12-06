@@ -7,7 +7,7 @@ namespace Rental.Models.Penalties
         private readonly decimal PenaltyPerDay = 10.0m;
         public decimal CalculatePenalty(EquipmentRental rental)
         {
-            var returnDate = rental.ReturnDate ?? DateTime.Now;
+            var returnDate = rental.ReturnDate ?? DateTime.UtcNow;
             var daysLate = (returnDate - rental.DueDate).Days;
             return daysLate > 0 ? daysLate * PenaltyPerDay : 0;
         }

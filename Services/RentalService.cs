@@ -17,6 +17,7 @@ namespace Rental.Services
 
         public void RentEquipment(Guid equipmentId, Guid userId, DateTime dueDate)
         {
+            dueDate = ToUtc(dueDate);
             VerifyCanRent(userId);
             TryRent(equipmentId, dueDate);
 
@@ -27,7 +28,13 @@ namespace Rental.Services
         public void ReturnEquipment(Guid rentalId)
         {
             var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
-            TryReturn(rental);
+            TryReturn(rental, DateTime.UtcNow);
+        }
+
+        public void ReturnEquipment(Guid rentalId, DateTime returnDate)
+        {
+            var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
+            TryReturn(rental, ToUtc(returnDate));
         }
 
         public List<EquipmentRental> GetActiveRentalsFor(Guid userId)
@@ -74,7 +81,7 @@ namespace Rental.Services
         private void TryRent(Guid equipmentId, DateTime dueDate)
         {
             var equipment = _equipmentService.GetById(equipmentId) ?? throw new InvalidOperationException($"Equipment with ID '{equipmentId}' does not exist.");
-            var now = DateTime.Now;
+            var now = DateTime.UtcNow;
             if(dueDate < now)
             {
                 throw new InvalidOperationException($"Due date '{dueDate.Date}' cannot be in the past.");
@@ -84,16 +91,22 @@ namespace Rental.Services
             _equipmentService.Update(equipment);
         }
 
-        private void TryReturn(EquipmentRental rental)
+        private void TryReturn(EquipmentRental rental, DateTime returnDate)
         {
             var equipment = _equipmentService.GetById(rental.EquipmentId) ?? throw new InvalidOperationException($"Equipment with ID '{rental.EquipmentId}' does not exist.");
-
-            rental.Return();
+            rental.Return(returnDate);
             equipment.MarkAvailable();
 
             _equipmentService.Update(equipment);
             _rentalRepository.Update(rental);
         }
+
+        private static DateTime ToUtc(DateTime date) => date.Kind switch
+        {
+            DateTimeKind.Utc => date,
+            DateTimeKind.Local => date.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(date, DateTimeKind.Utc)
+        };
 
         private void VerifyCanRent(Guid userId)
         {
