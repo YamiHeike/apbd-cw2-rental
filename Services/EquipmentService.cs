@@ -46,6 +46,11 @@ namespace Rental.Services
             return _equipmentRepository.GetAvailable();
         }
 
+        public long CountByStatus(EquipmentStatus status)
+        {
+            return _equipmentRepository.CountByStatus(status);
+        }
+
 
         private void ValidateNewEquipment(Equipment equipment)
         {

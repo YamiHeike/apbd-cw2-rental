@@ -1,3 +1,4 @@
+using Rental.Enums;
 using Rental.Models.Users;
 
 namespace Rental.Repositories.Interfaces
@@ -6,6 +7,7 @@ namespace Rental.Repositories.Interfaces
     {
         User? GetById(Guid userId);
         IEnumerable<User> GetAll();
+        long CountByRole(UserRole role);
         void Add(User user);
         bool ExistsByLogin(string login);
     }

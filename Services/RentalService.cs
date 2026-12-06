@@ -40,10 +40,35 @@ namespace Rental.Services
             return [.. _rentalRepository.GetOverdue()];
         }
 
+        public List<EquipmentRental> GetActiveRentals()
+        {
+            return [.. _rentalRepository.GetActiveRentals()];
+        }
+
+        public List<EquipmentRental> GetReturnedOverdueRentals()
+        {
+            return [.. _rentalRepository.GetReturnedOverdue()];
+        }
+
+        public long TotalCount()
+        {
+            return _rentalRepository.TotalCount();
+        }
+
+        public long CountActive()
+        {
+            return _rentalRepository.CountActive();
+        }
+
         public decimal CalculatePenalty(Guid rentalId)
         {
             var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
-            return _penaltyCalculator.CalculateFor(rental);
+            return CalculatePenalty(rental);
+        }
+
+        public decimal CalculatePenalty(EquipmentRental equipmentRental)
+        {
+            return _penaltyCalculator.CalculateFor(equipmentRental);
         }
 
         private void TryRent(Guid equipmentId, DateTime dueDate)
