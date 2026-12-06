@@ -30,6 +30,13 @@ namespace Rental.Services
             TryReturn(rental);
         }
 
+        public void ReturnEquipment(Guid rentalId, DateTime returnDate)
+        {
+            var rental = _rentalRepository.GetById(rentalId) ?? throw new InvalidOperationException($"Rental with ID {rentalId} does not exist.");
+            rental.Return(returnDate);
+            TryReturn(rental);
+        }
+
         public List<EquipmentRental> GetActiveRentalsFor(Guid userId)
         {
             return [.. _rentalRepository.GetActiveRentalsByUserId(userId)];
@@ -87,8 +94,9 @@ namespace Rental.Services
         private void TryReturn(EquipmentRental rental)
         {
             var equipment = _equipmentService.GetById(rental.EquipmentId) ?? throw new InvalidOperationException($"Equipment with ID '{rental.EquipmentId}' does not exist.");
+            var returnDate = rental.ReturnDate ?? DateTime.UtcNow;
 
-            rental.Return();
+            rental.Return(returnDate);
             equipment.MarkAvailable();
 
             _equipmentService.Update(equipment);
